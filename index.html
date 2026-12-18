@@ -457,6 +457,66 @@
 </style>
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme.css">
 <link rel="stylesheet" href="https://rmilburn1980.github.io/theme-ehs.css">
+<style id="ehsHub">
+  /* hub header and File and data menu */
+  .hubtop{position:relative;z-index:30;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 20px;background:#0b0e24;border-bottom:1px solid #343a7a;font-family:'Inter',system-ui,sans-serif}
+  .hubtop nav.hublinks{display:flex;flex-wrap:wrap;gap:8px}
+  .hubtop .hub{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;color:#22d3ee;text-decoration:none;font-weight:600;font-size:14px}
+  .hubtop .hub:hover{border-color:#22d3ee}
+  .filemenu{position:relative}
+  .filemenu>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;background:#12143a;color:#f2f1ff;font-weight:700;font-size:14px;cursor:pointer;list-style:none}
+  .filemenu>summary::-webkit-details-marker{display:none}
+  .filemenu>summary::after{content:"\25BE";font-size:12px}
+  .filemenu[open]>summary::after{content:"\25B4"}
+  .filemenu>summary:hover{border-color:#22d3ee}
+  .fm-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:8px;background:#12143a;border:1px solid #454b92;border-radius:12px;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left}
+  .fm-pop .fh{margin:0;color:#bcbbdc;font-size:13px;line-height:1.45}
+  .fm-pop hr{border:0;border-top:1px solid #343a7a;margin:2px 0;width:100%}
+  .fm-btn{min-height:44px;padding:8px 14px;border:1px solid #454b92;border-radius:8px;background:transparent;color:#f2f1ff;font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
+  .fm-pop>.fm-btn{text-align:left;width:100%}
+  .fm-btn:hover{border-color:#22d3ee}
+  .fm-btn.pri{background:#1D4E89;border-color:#2E75B6}
+  .fm-btn.pri:hover{background:#2E75B6}
+  .fm-btn.danger{color:#ff9b9b;border-color:#7a3b46}
+  .fm-btn.danger:hover{border-color:#E63946}
+  .fm-pop .msg{font-size:14px}.fm-pop .msg p{margin:4px 0 8px;color:#f2f1ff;line-height:1.45}.fm-pop .msg .err{color:#ff9b9b;font-weight:600}
+  .fm-pop .msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .fm-pop .msg:empty{display:none}
+  #undoBar:empty{display:none}
+  #undoBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:8px 10px 8px 16px;border:1px solid #22d3ee;border-radius:12px;background:#12143a;color:#f2f1ff;box-shadow:0 12px 32px rgba(0,0,0,.6);font:15px/1.4 'Inter',system-ui,sans-serif}
+  #undoBar span{flex:1 1 220px;max-width:560px}
+  :focus-visible{outline:3px solid #ffd27a!important;outline-offset:2px}
+
+  /* checklist rows: the whole row is the tap target */
+  label.check-item{cursor:pointer;min-height:44px;align-items:center;padding:8px 6px;border-radius:8px}
+  label.check-item:hover{background:rgba(255,255,255,.04)}
+  label.check-item input[type=checkbox]{width:24px;height:24px;margin:0}
+  label.check-item .qtext{font-size:14.5px;line-height:1.45;color:var(--ink)}
+  label.check-item.checked .qtext{color:var(--ink-soft)}
+  .check-item.checked .code{color:#9b9ac4}
+  button.clause-chip{display:block;width:100%;text-align:left;font:inherit;color:inherit;min-height:44px}
+  button.clause-chip>span{display:block}
+  .reset-row button{min-height:44px;padding:8px 14px;font-size:14px}
+  .contact-line a{display:inline-flex;align-items:center;min-height:44px}
+  .rm-related a{display:inline-flex;align-items:center;min-height:44px}
+  #rmLogBox summary{padding:11px 0}
+
+  /* small text up to 12px */
+  .clause-chip .cn,.clause-chip .cpct,.gauge-label .mono,.hero-gauge .g-label{font-size:12px}
+  .wn-tag{font-size:12px}
+  .check-item .code{font-size:12px}
+  .gauge-item svg text{fill:var(--navy)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:700px){
+    .hubtop{padding:10px 12px}
+    .filemenu{position:static}
+    .fm-pop{left:12px;right:auto}
+    nav.tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  }
+  @media (max-width:430px){.hubtop .lg{display:none} #tab-safety .card{padding:18px 14px}}
+  @media print{.hubtop,#undoBar{display:none!important}}
+</style>
 <!-- rm-dialogs: in-page message and confirm boxes, so they still work where a browser blocks native pop-ups -->
 <script>
 (function(){
@@ -687,7 +747,22 @@
 })();
 </script>
 </head>
-<body><nav aria-label="Portfolio"><a href="https://rmilburn1980.github.io/" style="display:block;padding:10px 20px;background:#11192B;border-bottom:1px solid #2A3A52;color:#00D9C0;font-size:14px;font-weight:600;text-decoration:none;">&larr; Back to portfolio hub</a></nav>
+<body><div class="hubtop">
+  <nav class="hublinks" aria-label="Portfolio"><a class="hub" href="https://rmilburn1980.github.io/sqcdp-dashboard/board.html"><span>SQCDP <span class="lg">production </span>board</span></a><a class="hub" href="https://rmilburn1980.github.io/"><span>Back to <span class="lg">portfolio </span>hub</span></a></nav>
+  <details class="filemenu" id="fileMenu"><summary>File and data</summary>
+    <div class="fm-pop">
+      <p class="fh">Your ticks on both checklists are saved only in this browser on this device. Save a backup file to keep a copy you can move or restore.</p>
+      <button class="fm-btn" id="fmBackup" type="button">Save a backup (JSON)</button>
+      <button class="fm-btn" id="fmLoad" type="button">Load a backup</button>
+      <button class="fm-btn" id="fmCsv" type="button">Export both checklists (CSV)</button>
+      <hr>
+      <button class="fm-btn danger" id="fmClear" type="button">Clear the ticks on both checklists</button>
+      <input type="file" id="fmFile" accept="application/json,.json" hidden>
+      <div class="msg" id="fMsg" role="status"></div>
+    </div>
+  </details>
+</div>
+<div id="undoBar" role="status" aria-live="polite"></div>
 
 <header class="top">
   <div class="top-inner">
@@ -1051,6 +1126,7 @@ function updateHero(){
   const pct = overallPercent();
   const any = FRAMEWORKS.some(fw=>frameworkCounts(fw).checked>0);
   document.getElementById('heroValue').textContent = any ? pct+'%' : 'Start';
+  document.querySelector('#heroGauge .g-label').textContent = any ? 'Your score, both checklists' : 'Try it yourself';
   document.getElementById('heroGauge').setAttribute('aria-label', any
     ? 'Your checklist score: '+pct+'%. Open the checklists'
     : 'Try it yourself: open the ISO 14001 checklist');
@@ -1094,13 +1170,14 @@ function renderFramework(fw){
 
   fw.clauses.forEach(clause=>{
     const pct = clausePercent(fw, clause);
-    const chip = document.createElement('div');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'clause-chip';
     chip.innerHTML = `
-      <div class="cn">${clause.id.toUpperCase()}</div>
-      <div class="ct">${clause.name.replace(/^(Clause \d+|Element \d+) — /,'')}</div>
-      <div class="cbar"><i style="width:${pct}%;"></i></div>
-      <div class="cpct">${pct}% self-assessed</div>
+      <span class="cn">${clause.id.toUpperCase()}</span>
+      <span class="ct">${clause.name.replace(/^(Clause \d+|Element \d+) — /,'')}</span>
+      <span class="cbar"><i style="width:${pct}%;"></i></span>
+      <span class="cpct">${pct}% self-assessed</span>
     `;
     chip.addEventListener('click', ()=>{
       document.getElementById('block-'+fw.id+'-'+clause.id).scrollIntoView({behavior:'smooth', block:'start'});
@@ -1114,10 +1191,10 @@ function renderFramework(fw){
       const id = clause.id+"__"+code;
       const checked = !!fw.state[id];
       return `
-        <div class="check-item ${checked?'checked':''}" data-id="${id}">
+        <label class="check-item ${checked?'checked':''}" data-id="${id}">
           <input type="checkbox" id="chk-${fw.id}-${id}" ${checked?'checked':''}>
-          <label for="chk-${fw.id}-${id}"><span class="code">${code}</span>${text}</label>
-        </div>
+          <span class="qtext"><span class="code">${code}</span>${text}</span>
+        </label>
       `;
     }).join('');
     block.innerHTML = `
@@ -1159,17 +1236,147 @@ function updateFrameworkGauges(fw){
 
 FRAMEWORKS.forEach(fw=>{
   document.getElementById(fw.resetBtnId).addEventListener('click', ()=>{
-    if(confirm('Reset all '+fw.label+' ticks? This cannot be undone.')){
-      fw.state = {};
-      saveFrameworkState(fw);
-      renderFramework(fw);
-      updateHero();
-    }
+    const n = frameworkCounts(fw).checked;
+    if(!n){ ehsMenu.bar('There are no ticks on the '+fw.label+' to reset.'); return; }
+    const before = JSON.parse(JSON.stringify(fw.state));
+    fw.state = {};
+    saveFrameworkState(fw);
+    renderFramework(fw);
+    updateHero();
+    ehsMenu.bar(n+' tick'+(n===1?'':'s')+' cleared from the '+fw.label+'.', 'Undo', ()=>{ fw.state = before; saveFrameworkState(fw); renderFramework(fw); updateHero(); });
   });
 });
 
 FRAMEWORKS.forEach(renderFramework);
 updateHero();
+
+// ---------------- File and data menu + undo bar ----------------
+const ehsMenu = (function(){
+  const fm = document.getElementById('fileMenu');
+  let barFn = null;
+  function hideBar(){ barFn = null; document.getElementById('undoBar').innerHTML = ''; }
+  function bar(text, label, fn){
+    const u = document.getElementById('undoBar'); barFn = fn || null; u.innerHTML = '';
+    const sp = document.createElement('span'); sp.textContent = text; u.appendChild(sp);
+    let first = null;
+    if(label && fn){
+      first = document.createElement('button'); first.type = 'button'; first.className = 'fm-btn'; first.textContent = label;
+      first.onclick = ()=>{ const g = barFn; hideBar(); if(g) g(); };
+      u.appendChild(first);
+    }
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'fm-btn'; x.textContent = 'Dismiss'; x.onclick = hideBar;
+    u.appendChild(x);
+    (first || x).focus({ preventScroll:true });
+  }
+  function fsay(t, err){
+    const m = document.getElementById('fMsg'); m.innerHTML = '';
+    const p = document.createElement('p'); p.textContent = t;
+    if(err){ p.className = 'err'; p.setAttribute('role','alert'); }
+    m.appendChild(p); fm.open = true;
+  }
+  function askInMenu(text, okLabel, fn, back){
+    const m = document.getElementById('fMsg'); m.innerHTML = ''; fm.open = true;
+    const p = document.createElement('p'); p.textContent = text;
+    const w = document.createElement('div'); w.className = 'btns';
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'fm-btn pri'; ok.textContent = okLabel;
+    ok.onclick = ()=>{ m.innerHTML = ''; fn(); };
+    const no = document.createElement('button'); no.type = 'button'; no.className = 'fm-btn'; no.textContent = 'Cancel';
+    no.onclick = ()=>{ m.innerHTML = ''; if(back) back.focus(); };
+    w.appendChild(ok); w.appendChild(no); m.appendChild(p); m.appendChild(w); ok.focus();
+  }
+  function today(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function ticks(){ return FRAMEWORKS.reduce((a,fw)=>a+frameworkCounts(fw).checked, 0); }
+  function tickText(){ const n = ticks(); return n+' tick'+(n===1?'':'s'); }
+  function snapshot(){ const o = {}; FRAMEWORKS.forEach(fw=>{ o[fw.id] = JSON.parse(JSON.stringify(fw.state)); }); return o; }
+  function apply(snap){
+    FRAMEWORKS.forEach(fw=>{ fw.state = snap[fw.id] || {}; saveFrameworkState(fw); renderFramework(fw); });
+    updateHero();
+  }
+  function download(name, text, type){
+    const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a');
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u), 1000);
+  }
+  function backup(){
+    const data = { app:'ehs-dashboard', version:1, saved:new Date().toISOString(), checklists:snapshot() };
+    download('ehs-checklists-'+today()+'.json', JSON.stringify(data, null, 2), 'application/json');
+  }
+  function csvCell(t){ t = String(t==null?'':t); if(/^[=+\-@]/.test(t)) t = "'"+t; return '"'+t.replace(/"/g,'""')+'"'; }
+  function exportCsv(){
+    const rows = [['Checklist','Clause or element','Code','Question','Ticked']];
+    FRAMEWORKS.forEach(fw=>fw.clauses.forEach(c=>c.items.forEach(([code,text])=>{
+      rows.push([fw.label, c.name, code, text, fw.state[c.id+'__'+code] ? 'Yes' : 'No']);
+    })));
+    download('ehs-checklists-'+today()+'.csv', rows.map(r=>r.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+  }
+  function validIds(fw){ const ids = {}; fw.clauses.forEach(c=>c.items.forEach(i=>{ ids[c.id+'__'+i[0]] = 1; })); return ids; }
+
+  fm.addEventListener('toggle', ()=>{ if(!fm.open) document.getElementById('fMsg').innerHTML = ''; });
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && fm.open){ fm.open = false; fm.querySelector('summary').focus(); }
+  });
+  document.addEventListener('click', e=>{
+    if(!e.isTrusted || !e.target.isConnected) return;
+    if(fm.open && !fm.contains(e.target)) fm.open = false;
+  }, true);
+
+  document.getElementById('fmBackup').addEventListener('click', ()=>{
+    if(!ticks()){ fsay('There are no ticks to back up yet. Tick what you can stand behind on either checklist first.'); return; }
+    backup(); fsay('Backup downloaded: '+tickText()+'. Load a backup puts it back.');
+  });
+  document.getElementById('fmCsv').addEventListener('click', ()=>{
+    exportCsv(); fsay('Both checklists downloaded as a CSV file, one row per question. Keep the JSON backup too: only the backup can be loaded back.');
+  });
+  document.getElementById('fmLoad').addEventListener('click', ()=>document.getElementById('fmFile').click());
+  document.getElementById('fmFile').addEventListener('change', e=>{
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if(!f) return;
+    const rd = new FileReader();
+    rd.addEventListener('load', ()=>{
+      let data;
+      try { data = JSON.parse(rd.result); } catch(err){ fsay('That file could not be read. Choose a backup saved from this dashboard (a .json file).', true); return; }
+      const cl = data && data.app === 'ehs-dashboard' && data.checklists && typeof data.checklists === 'object' ? data.checklists : null;
+      const ok = cl && FRAMEWORKS.every(fw=>{
+        const st = cl[fw.id]; if(st === undefined) return true;
+        if(!st || typeof st !== 'object' || Array.isArray(st)) return false;
+        const ids = validIds(fw);
+        return Object.keys(st).every(k=>ids[k] && typeof st[k] === 'boolean');
+      });
+      if(!ok){ fsay('That file is not a backup of these checklists. Choose a backup saved from this dashboard.', true); return; }
+      const next = {}; FRAMEWORKS.forEach(fw=>{ next[fw.id] = cl[fw.id] || {}; });
+      const n = FRAMEWORKS.reduce((a,fw)=>a+Object.keys(next[fw.id]).filter(k=>next[fw.id][k]).length, 0);
+      function go(){
+        const mine = ticks() > 0, before = snapshot();
+        if(mine) backup();
+        fm.open = false;
+        apply(next);
+        bar('Backup loaded: '+n+' tick'+(n===1?'':'s')+'.'+(mine ? ' Your previous ticks downloaded as a backup first.' : ''), 'Undo', ()=>apply(before));
+      }
+      if(ticks()) askInMenu('This replaces your '+tickText()+' on this device. A backup of them downloads first.', 'Load and replace', go, document.getElementById('fmLoad'));
+      else go();
+    });
+    rd.readAsText(f);
+  });
+  document.getElementById('fmClear').addEventListener('click', ()=>{
+    if(!ticks()){ fsay('There are no ticks to clear.'); return; }
+    askInMenu('This clears your '+tickText()+' on both checklists from this device. A backup of them downloads first.', 'Clear all', ()=>{
+      const before = snapshot(), n = tickText();
+      backup();
+      fm.open = false;
+      apply({});
+      bar(n+' cleared. A backup downloaded first.', 'Undo', ()=>apply(before));
+    }, document.getElementById('fmClear'));
+  });
+
+  // phone tab row: fade the right edge while more tabs are off-screen
+  const tabsNav = document.querySelector('nav.tabs');
+  function tabsFade(){ tabsNav.classList.toggle('more', tabsNav.scrollLeft + tabsNav.clientWidth < tabsNav.scrollWidth - 4); }
+  tabsNav.addEventListener('scroll', tabsFade, { passive:true });
+  window.addEventListener('resize', tabsFade);
+  tabsFade();
+
+  return { bar, hideBar };
+})();
 document.getElementById('heroGauge').addEventListener('click',()=>{
   const btn=document.querySelector('.tab-btn[data-tab="ehs"]');
   btn.click();
@@ -1185,12 +1392,19 @@ const TREND_ACCIDENT = [1,3,2,4,6,1,2,1,3,1,2,2,0,1,2,1,1,3,1];
 function renderTrendChart(containerId){
   const el = document.getElementById(containerId);
   if(!el) return;
-  const W = 760, H = 320, padL = 42, padR = 16, padT = 18, padB = 46;
+  // On phones the chart is drawn at the screen's own width so its text stays 12px.
+  // Wider screens keep the 760-wide drawing, scaled up to fit.
+  const cw = Math.round(el.clientWidth || 760);
+  const narrow = cw < 640;
+  const W = narrow ? Math.max(200, cw) : 760, stack = W < 330, H = narrow ? (stack ? 300 : 280) : 320;
+  const padL = narrow ? 30 : 42, padR = narrow ? 8 : 16, padT = narrow ? (stack ? 62 : 44) : 18, padB = narrow ? 50 : 46;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const n = TREND_MONTHS.length;
   const yMax = 55;
   const xAt = i => padL + (i/(n-1))*plotW;
   const yAt = v => padT + plotH - (v/yMax)*plotH;
+  const AX = '#a3a2c8', GRID = '#343a7a', NM = '#2dd4bf', ACC = '#ff6b76', TXT = '#f2f1ff';
+  const fsAxis = narrow ? 12 : 11, fsMonth = narrow ? 12 : 11;
 
   const nmPoints = TREND_NEARMISS.map((v,i)=>`${xAt(i)},${yAt(v)}`).join(' ');
   const accPoints = TREND_ACCIDENT.map((v,i)=>`${xAt(i)},${yAt(v)}`).join(' ');
@@ -1198,44 +1412,54 @@ function renderTrendChart(containerId){
 
   const gridLines = [0,10,20,30,40,50].map(v=>{
     const y = yAt(v);
-    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#DCE3EA" stroke-width="1" stroke-dasharray="3,3"/>
-            <text x="${padL-8}" y="${y+4}" font-size="11" fill="#5B6B7F" text-anchor="end" font-family="IBM Plex Mono, monospace">${v}</text>`;
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${GRID}" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="${padL-6}" y="${y+4}" font-size="${fsAxis}" fill="${AX}" text-anchor="end" font-family="IBM Plex Mono, monospace">${v}</text>`;
   }).join('');
 
+  const step = narrow ? 3 : 2;
   const monthLabels = TREND_MONTHS.map((m,i)=>{
-    if(i % 2 !== 0) return '';
+    if(i % step !== 0) return '';
     const x = xAt(i);
-    return `<text x="${x}" y="${H-padB+16}" font-size="9.5" fill="#5B6B7F" text-anchor="end" transform="rotate(-45 ${x} ${H-padB+16})">${m}</text>`;
+    return `<text x="${x}" y="${H-padB+16}" font-size="${fsMonth}" fill="${AX}" text-anchor="end" transform="rotate(-45 ${x} ${H-padB+16})">${m}</text>`;
   }).join('');
 
-  const aprIdx = 8; // Apr-25 — reporting programme begins
+  const aprIdx = 8; // Apr-25: reporting programme begins
   const aprX = xAt(aprIdx);
+  const aprLabel = narrow ? 'Reporting begins' : 'Reporting programme begins';
 
-  const nmDots = TREND_NEARMISS.map((v,i)=>`<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3" fill="#0F766E"/>`).join('');
-  const accDots = TREND_ACCIDENT.map((v,i)=>`<circle cx="${xAt(i)}" cy="${yAt(v)}" r="2.5" fill="#E63946"/>`).join('');
+  const nmDots = TREND_NEARMISS.map((v,i)=>`<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3" fill="${NM}"/>`).join('');
+  const accDots = TREND_ACCIDENT.map((v,i)=>`<circle cx="${xAt(i)}" cy="${yAt(v)}" r="2.5" fill="${ACC}"/>`).join('');
+  const legend = narrow
+    ? `<g transform="translate(${padL},12)">
+        <circle cx="0" cy="0" r="5" fill="${NM}"/><text x="10" y="4" font-size="12" fill="${TXT}">Near miss / hazard</text>
+        <circle cx="${stack ? 0 : 140}" cy="${stack ? 20 : 0}" r="5" fill="${ACC}"/><text x="${stack ? 10 : 150}" y="${stack ? 24 : 4}" font-size="12" fill="${TXT}">Accident</text>
+      </g>`
+    : `<g transform="translate(${W-180},${padT})">
+        <circle cx="0" cy="0" r="4" fill="${NM}"/><text x="10" y="4" font-size="12" fill="${TXT}">Near miss / hazard</text>
+        <circle cx="0" cy="18" r="4" fill="${ACC}"/><text x="10" y="22" font-size="12" fill="${TXT}">Accident</text>
+      </g>`;
+  const peak = Math.max(...TREND_NEARMISS), peakAt = TREND_MONTHS[TREND_NEARMISS.indexOf(peak)];
+  const label = `Line chart, August 2024 to February 2026. Near misses and hazards reported each month rise from 0 to 4 before April 2025, then range from 14 to ${peak} (peak ${peakAt}). Accidents each month range from ${Math.min(...TREND_ACCIDENT)} to ${Math.max(...TREND_ACCIDENT)}.`;
 
   el.innerHTML = `
-  <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">
     <defs>
       <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0F766E" stop-opacity="0.30"/>
-        <stop offset="100%" stop-color="#0F766E" stop-opacity="0.02"/>
+        <stop offset="0%" stop-color="${NM}" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="${NM}" stop-opacity="0.02"/>
       </linearGradient>
     </defs>
     ${gridLines}
     <line x1="${aprX}" y1="${padT}" x2="${aprX}" y2="${H-padB}" stroke="#FFB703" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="${aprX+6}" y="${padT+12}" font-size="10.5" fill="#C88A00" font-weight="600">Reporting programme begins</text>
+    <text x="${aprX+6}" y="${padT+14}" font-size="12" fill="#ffd166" font-weight="600">${aprLabel}</text>
     <path d="${areaPath}" fill="url(#trendFill)"/>
-    <polyline points="${nmPoints}" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <polyline points="${accPoints}" fill="none" stroke="#E63946" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${nmPoints}" fill="none" stroke="${NM}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${accPoints}" fill="none" stroke="${ACC}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
     ${nmDots}
     ${accDots}
     ${monthLabels}
-    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#334155" stroke-width="1.2"/>
-    <g transform="translate(${W-180},${padT})">
-      <circle cx="0" cy="0" r="4" fill="#0F766E"/><text x="10" y="4" font-size="11" fill="#1E2A3A">Near miss / hazard</text>
-      <circle cx="0" cy="18" r="4" fill="#E63946"/><text x="10" y="22" font-size="11" fill="#1E2A3A">Accident</text>
-    </g>
+    <line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#6b6fa8" stroke-width="1.2"/>
+    ${legend}
   </svg>`;
 }
 
@@ -1246,18 +1470,27 @@ function renderDonutGauge(containerId, pct, color, size=88){
   const c = 2*Math.PI*r;
   const offset = c * (1 - pct/100);
   el.innerHTML = `
-  <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#E4E9EF" stroke-width="9"/>
+  <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}%">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#2a2e68" stroke-width="9"/>
     <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="9"
       stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"
       transform="rotate(-90 ${size/2} ${size/2})"/>
-    <text x="${size/2}" y="${size/2+6}" font-size="18" font-weight="700" fill="#0B1F3A" text-anchor="middle" font-family="Oswald, sans-serif">${pct}%</text>
+    <text x="${size/2}" y="${size/2+6}" font-size="19" font-weight="700" fill="#f2f1ff" text-anchor="middle" font-family="Oswald, sans-serif">${pct}%</text>
   </svg>`;
 }
 
 renderTrendChart('trendChart');
-renderDonutGauge('gaugeCloseRate', 100, '#0F766E');
-renderDonutGauge('gaugeShare', 33, '#0F766E');
+// redraw when the width class changes (phone drawing vs wide drawing), and when the tab is first shown
+let trendNarrow = null;
+function trendRefresh(){
+  const el = document.getElementById('trendChart'); if(!el || !el.clientWidth) return;
+  const nw = el.clientWidth < 640;
+  if(nw || nw !== trendNarrow){ trendNarrow = nw; renderTrendChart('trendChart'); }
+}
+window.addEventListener('resize', trendRefresh);
+document.querySelector('.tab-btn[data-tab="safety"]').addEventListener('click', ()=>setTimeout(trendRefresh, 0));
+renderDonutGauge('gaugeCloseRate', 100, '#2dd4bf');
+renderDonutGauge('gaugeShare', 33, '#2dd4bf');
 renderDonutGauge('gaugeDcrShare', 76, '#FFB703');
 renderDonutGauge('gaugeDcrClose', 93, '#FFB703');
 </script>
