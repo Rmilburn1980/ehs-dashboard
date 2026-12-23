@@ -497,6 +497,7 @@
   button.clause-chip{display:block;width:100%;text-align:left;font:inherit;color:inherit;min-height:44px}
   button.clause-chip>span{display:block}
   .reset-row button{min-height:44px;padding:8px 14px;font-size:14px}
+  .tab-btn{min-height:44px}
   .contact-line a{display:inline-flex;align-items:center;min-height:44px}
   .rm-related a{display:inline-flex;align-items:center;min-height:44px}
   #rmLogBox summary{padding:11px 0}
@@ -618,7 +619,7 @@
     var p=document.createElement("p");p.style.margin="0 0 8px";p.textContent=text;b.appendChild(p);
     var row=document.createElement("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:8px";
     btns.forEach(function(x){var k=document.createElement("button");k.type="button";k.textContent=x[0];k.onclick=x[1];
-      k.style.cssText="min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
+      k.style.cssText="min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #ffd27a;background:"+(x[2]?"#ffd27a":"transparent")+";color:"+(x[2]?"#2b2210":"#fff3d6")+";font:600 14px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer";row.appendChild(k);});
     b.appendChild(row);var m=document.querySelector("main")||document.body;m.insertBefore(b,m.firstChild);return b;
   }
   function show(){notes.forEach(function(n){n();});notes=[];}

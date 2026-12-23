@@ -1,0 +1,11 @@
+{
+  "name": "ehs-dashboard",
+  "private": true,
+  "description": "Browser tests for the page. The page itself needs no build step.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
